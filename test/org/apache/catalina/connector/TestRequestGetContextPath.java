@@ -278,6 +278,20 @@ public class TestRequestGetContextPath {
     }
 
 
+    /*
+     * A long run of adjacent slashes must not create a candidate context path per slash.
+     */
+    @Test(timeout = 30000)
+    public void testGetContextPathEncodedLongSlashRun() {
+        StringBuilder prefix = new StringBuilder("/x");
+        for (int i = 0; i < 20000; i++) {
+            prefix.append('/');
+        }
+        prefix.append("../examples");
+        doTestGetContextPathEncoded("/examples", prefix.toString() + "/async/async0", prefix.toString());
+    }
+
+
     @Test
     public void testGetContextPathEncodedPathParameterToEndOfUri() {
         doTestGetContextPathEncoded("/test", "/test;v=%2f", "/test;v=%2f", "decode", "decode");
